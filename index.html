@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard – Dia dos Namorados 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0b12;
+    --surface: #161220;
+    --surface2: #1e1830;
+    --border: rgba(255,255,255,0.07);
+    --accent: #ff4d6d;
+    --accent2: #c77dff;
+    --accent3: #ffd166;
+    --accent4: #06d6a0;
+    --text: #f0e6ff;
+    --muted: #8b7aa6;
+    --positive: #06d6a0;
+    --neutral: #ffd166;
+    --negative: #ff4d6d;
+    --card-r: 16px;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { height: 100%; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 1.6; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(13,11,18,0.94); backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px; display: flex; align-items: center; height: 56px; gap: 0;
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 14px;
+    color: var(--accent); letter-spacing: 0.04em; white-space: nowrap;
+    margin-right: 28px; display: flex; align-items: center; gap: 7px;
+  }
+  .nav-logo span { color: var(--text); }
+  .nav-links { display: flex; align-items: center; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-link {
+    display: flex; align-items: center; gap: 5px;
+    padding: 5px 13px; border-radius: 8px; color: var(--muted);
+    font-size: 13px; font-weight: 500; text-decoration: none;
+    white-space: nowrap; transition: all 0.2s; cursor: pointer;
+  }
+  .nav-link:hover { color: var(--text); background: var(--surface); }
+  .nav-link.active { color: var(--accent); background: rgba(255,77,109,0.12); }
+  .nav-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: 0.5; }
+
+  /* HERO */
+  .hero {
+    padding: 52px 32px 40px;
+    background: radial-gradient(ellipse 70% 50% at 50% -10%, rgba(199,125,255,0.15), transparent);
+    border-bottom: 1px solid var(--border); position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '♥'; position: absolute; right: 4%; top: 50%; transform: translateY(-50%);
+    font-size: 240px; opacity: 0.025; pointer-events: none; color: var(--accent);
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 12px; background: rgba(255,77,109,0.1);
+    border: 1px solid rgba(255,77,109,0.2); border-radius: 100px;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(26px, 3.5vw, 46px); line-height: 1.1;
+    letter-spacing: -0.02em; margin-bottom: 10px;
+  }
+  .hero h1 em { color: var(--accent); font-style: normal; }
+  .hero-sub { color: var(--muted); font-size: 13.5px; max-width: 540px; }
+  .hero-stats { display: flex; gap: 28px; margin-top: 28px; flex-wrap: wrap; }
+  .hstat { display: flex; flex-direction: column; gap: 1px; }
+  .hstat-val { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 700; }
+  .hstat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* LAYOUT */
+  main { max-width: 1280px; margin: 0 auto; padding: 48px 32px; }
+  section { margin-bottom: 72px; scroll-margin-top: 70px; }
+  .section-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 28px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+  }
+  .section-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 21px; letter-spacing: -0.02em; }
+  .section-title span { color: var(--accent2); }
+  .section-desc { color: var(--muted); font-size: 12.5px; max-width: 420px; text-align: right; }
+
+  /* OVERVIEW BAR */
+  .overview-bar {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px; margin-bottom: 48px; padding: 24px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--card-r);
+  }
+  .ob-item { text-align: center; }
+  .ob-val { font-family: 'Syne', sans-serif; font-size: 24px; font-weight: 700; }
+  .ob-val.pos { color: var(--positive); }
+  .ob-val.neg { color: var(--negative); }
+  .ob-val.neu { color: var(--neutral); }
+  .ob-label { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; }
+
+  /* SENTIMENT BAND */
+  .sent-band { display: flex; height: 8px; border-radius: 100px; overflow: hidden; margin: 16px 0; }
+  .sent-pos { background: var(--positive); }
+  .sent-neg { background: var(--negative); }
+  .sent-neu { background: var(--neutral); }
+
+  /* CARDS */
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--card-r);
+    padding: 22px; transition: border-color 0.2s, transform 0.2s;
+    position: relative; overflow: hidden;
+    animation: fadeUp 0.4s ease both;
+  }
+  .card:hover { border-color: rgba(255,255,255,0.14); transform: translateY(-2px); }
+  .card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; background: var(--card-accent, var(--accent));
+    border-radius: var(--card-r) var(--card-r) 0 0;
+  }
+  .cards-grid .card:nth-child(1) { animation-delay: 0.05s; }
+  .cards-grid .card:nth-child(2) { animation-delay: 0.10s; }
+  .cards-grid .card:nth-child(3) { animation-delay: 0.15s; }
+  .cards-grid .card:nth-child(4) { animation-delay: 0.20s; }
+  .cards-grid .card:nth-child(5) { animation-delay: 0.25s; }
+
+  .rank-num { font-family: 'Syne', sans-serif; font-size: 10px; font-weight: 700; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+  .card-name { font-family: 'Syne', sans-serif; font-size: 19px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 2px; display: flex; align-items: center; gap: 7px; }
+  .card-name .icon { font-size: 20px; }
+
+  .pct-bar-wrap { margin: 12px 0 8px; }
+  .pct-label { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-bottom: 5px; }
+  .pct-label strong { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; color: var(--text); }
+  .pct-track { height: 5px; background: rgba(255,255,255,0.05); border-radius: 100px; overflow: hidden; }
+  .pct-fill { height: 100%; border-radius: 100px; background: var(--card-accent, var(--accent)); transition: width 1.1s cubic-bezier(.16,1,.3,1); }
+
+  .sentiment-row { display: flex; gap: 5px; flex-wrap: wrap; margin: 10px 0; }
+  .pill { display: flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 100px; font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+  .pill.pos { background: rgba(6,214,160,0.1); color: var(--positive); border: 1px solid rgba(6,214,160,0.18); }
+  .pill.neu { background: rgba(255,209,102,0.1); color: var(--neutral); border: 1px solid rgba(255,209,102,0.18); }
+  .pill.neg { background: rgba(255,77,109,0.1); color: var(--negative); border: 1px solid rgba(255,77,109,0.18); }
+  .pill-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+
+  /* sentiment mini-bar inside card */
+  .sent-mini { display: flex; gap: 10px; margin: 8px 0 12px; font-size: 11px; color: var(--muted); align-items: center; }
+  .sent-mini span { display: flex; align-items: center; gap: 3px; }
+  .s-pos { color: var(--positive); font-weight: 600; }
+  .s-neg { color: var(--negative); font-weight: 600; }
+  .s-neu { color: var(--neutral); font-weight: 600; }
+
+  .card-desc { font-size: 13px; color: var(--muted); line-height: 1.6; margin-top: 8px; }
+
+  /* TIMELINE */
+  .timeline-wrap {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--card-r);
+    padding: 24px; margin-bottom: 48px;
+  }
+  .timeline-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; margin-bottom: 20px; }
+  .line-chart-container { position: relative; width: 100%; height: 140px; }
+  .line-chart-svg { width: 100%; height: 100%; overflow: visible; }
+  .x-labels { display: flex; justify-content: space-between; padding: 6px 0 0; }
+  .x-label { font-size: 10px; color: var(--muted); text-align: center; flex: 1; }
+
+  /* RISK */
+  .risk-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  @media (max-width: 900px) { .risk-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .risk-grid { grid-template-columns: 1fr; } }
+  .risk-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--card-r); padding: 22px;
+  }
+  .risk-card.high { border-color: rgba(255,77,109,0.28); background: rgba(255,77,109,0.04); }
+  .risk-card.medium { border-color: rgba(255,209,102,0.28); background: rgba(255,209,102,0.03); }
+  .risk-card.low { border-color: rgba(6,214,160,0.2); background: rgba(6,214,160,0.03); }
+  .risk-header { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; }
+  .risk-icon { font-size: 20px; }
+  .risk-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; flex: 1; }
+  .risk-level { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; padding: 2px 7px; border-radius: 4px; }
+  .risk-level.high { background: rgba(255,77,109,0.18); color: var(--negative); }
+  .risk-level.medium { background: rgba(255,209,102,0.18); color: var(--neutral); }
+  .risk-level.low { background: rgba(6,214,160,0.15); color: var(--positive); }
+  .risk-desc { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; line-height: 1.6; }
+  .action-plan h4 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; color: var(--accent3); margin-bottom: 7px; }
+  .action-items { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .action-items li { display: flex; gap: 7px; font-size: 11.5px; color: var(--text); align-items: flex-start; }
+  .action-items li::before { content: '→'; color: var(--accent3); flex-shrink: 0; margin-top: 1px; }
+
+  /* INSIGHT CALLOUT */
+  .insight-box {
+    background: rgba(199,125,255,0.07); border: 1px solid rgba(199,125,255,0.2);
+    border-radius: var(--card-r); padding: 18px 22px; margin-bottom: 32px;
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .insight-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+  .insight-text { font-size: 13px; color: var(--text); line-height: 1.6; }
+  .insight-text strong { color: var(--accent2); }
+
+  /* RECS */
+  .rec-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+  .rec-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--card-r); padding: 22px; position: relative; overflow: hidden;
+  }
+  .rec-card::after {
+    content: ''; position: absolute; bottom: -20px; right: -20px;
+    width: 80px; height: 80px; border-radius: 50%;
+    background: var(--rec-color, var(--accent2)); opacity: 0.06;
+  }
+  .rec-num { font-family: 'Syne', sans-serif; font-size: 32px; font-weight: 800; color: var(--rec-color, var(--accent2)); opacity: 0.25; line-height: 1; margin-bottom: 6px; }
+  .rec-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+  .rec-body { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+
+  /* TWITTER INSIGHTS */
+  .tw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 32px; }
+  @media (max-width: 680px) { .tw-grid { grid-template-columns: 1fr; } }
+  .tw-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px;
+  }
+  .tw-card h4 { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+  .quote-list { display: flex; flex-direction: column; gap: 8px; }
+  .quote { font-size: 12px; color: var(--muted); line-height: 1.5; padding: 8px 10px; background: rgba(255,255,255,0.03); border-radius: 8px; border-left: 2px solid var(--card-left, var(--accent)); font-style: italic; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  footer { text-align: center; padding: 28px 32px; border-top: 1px solid var(--border); color: var(--muted); font-size: 11.5px; letter-spacing: 0.04em; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">❤️ <span>Dia dos Namorados 2026</span></div>
+  <div class="nav-links">
+    <button class="nav-link" onclick="scrollTo('visao-geral')"><span class="nav-dot"></span>Visão Geral</button>
+    <button class="nav-link" onclick="scrollTo('categorias')"><span class="nav-dot"></span>Categorias</button>
+    <button class="nav-link" onclick="scrollTo('lojas')"><span class="nav-dot"></span>Lojas & PDV</button>
+    <button class="nav-link" onclick="scrollTo('marcas')"><span class="nav-dot"></span>Marcas</button>
+    <button class="nav-link" onclick="scrollTo('riscos')"><span class="nav-dot"></span>Riscos & Crises</button>
+    <button class="nav-link" onclick="scrollTo('recomendacoes')"><span class="nav-dot"></span>Recomendações</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-badge">📊 Inteligência de Marcas · Jun 2026</div>
+  <h1>Marcas mais associadas ao<br><em>Dia dos Namorados</em></h1>
+  <p class="hero-sub">Análise de 3.118 posts em Instagram e Twitter/X coletados entre 1–8 de junho de 2026, com sentimentação real, evolução diária e mapeamento de intenção de compra.</p>
+  <div class="hero-stats">
+    <div class="hstat"><div class="hstat-val">3.118</div><div class="hstat-label">Posts analisados</div></div>
+    <div class="hstat"><div class="hstat-val" style="color:var(--positive)">85%</div><div class="hstat-label">Sentimento positivo</div></div>
+    <div class="hstat"><div class="hstat-val" style="color:var(--negative)">9,4%</div><div class="hstat-label">Sentimento negativo</div></div>
+    <div class="hstat"><div class="hstat-val">8 dias</div><div class="hstat-label">Período coberto</div></div>
+  </div>
+</header>
+
+<main>
+
+<!-- ── VISÃO GERAL ─────────── -->
+<section id="visao-geral">
+  <div class="section-header">
+    <h2 class="section-title">Visão <span>Geral</span></h2>
+    <p class="section-desc">Métricas consolidadas da base completa — 1 a 8 de junho de 2026</p>
+  </div>
+
+  <div class="overview-bar">
+    <div class="ob-item"><div class="ob-val">3.118</div><div class="ob-label">Total de posts</div></div>
+    <div class="ob-item"><div class="ob-val">2.227</div><div class="ob-label">Instagram</div></div>
+    <div class="ob-item"><div class="ob-val">891</div><div class="ob-label">Twitter / X</div></div>
+    <div class="ob-item"><div class="ob-val pos">2.650</div><div class="ob-label">Positivos</div></div>
+    <div class="ob-item"><div class="ob-val neg">293</div><div class="ob-label">Negativos</div></div>
+    <div class="ob-item"><div class="ob-val neu">175</div><div class="ob-label">Neutros</div></div>
+    <div class="ob-item"><div class="ob-val">14.189</div><div class="ob-label">Likes totais</div></div>
+    <div class="ob-item"><div class="ob-val">2.346</div><div class="ob-label">Comentários</div></div>
+  </div>
+
+  <!-- Line Chart -->
+  <div class="timeline-wrap">
+    <div class="timeline-title">📅 Evolução diária de posts por sentimento</div>
+    <div class="line-chart-container">
+      <svg class="line-chart-svg" id="lineChart" viewBox="0 0 800 140" preserveAspectRatio="none"></svg>
+    </div>
+    <div class="x-labels" id="xLabels"></div>
+    <div style="display:flex;gap:16px;margin-top:10px;font-size:11px;color:var(--muted);">
+      <span style="display:flex;align-items:center;gap:5px;"><svg width="18" height="4"><line x1="0" y1="2" x2="18" y2="2" stroke="#06d6a0" stroke-width="2"/></svg>Positivo</span>
+      <span style="display:flex;align-items:center;gap:5px;"><svg width="18" height="4"><line x1="0" y1="2" x2="18" y2="2" stroke="#ff4d6d" stroke-width="2"/></svg>Negativo</span>
+      <span style="display:flex;align-items:center;gap:5px;"><svg width="18" height="4"><line x1="0" y1="2" x2="18" y2="2" stroke="#ffd166" stroke-width="2"/></svg>Neutro</span>
+      <span style="display:flex;align-items:center;gap:5px;"><svg width="18" height="4"><line x1="0" y1="2" x2="18" y2="2" stroke="#e0d4f7" stroke-width="2" stroke-dasharray="4 2"/></svg>Total</span>
+    </div>
+  </div>
+
+
+</section>
+
+<!-- ── CATEGORIAS ─────────── -->
+<section id="categorias">
+  <div class="section-header">
+    <h2 class="section-title">Categorias de <span>Produtos & Serviços</span></h2>
+    <p class="section-desc">Top 5 por volume de menções orgânicas — com sentimentação real da base</p>
+  </div>
+
+  <div class="cards-grid">
+
+    <div class="card" style="--card-accent: #ff4d6d;">
+      <div class="rank-num"># 01 · Categoria</div>
+      <div class="card-name"><span class="icon">👗</span> Moda & Acessórios</div>
+      <div class="pct-bar-wrap">
+        <div class="pct-label"><span>Do total da base</span><strong>20,2%</strong></div>
+        <div class="pct-track"><div class="pct-fill" style="width:100%"></div></div>
+      </div>
+      <div class="sent-mini">
+        <span><span class="s-pos">97%</span> positivos</span>
+        <span><span class="s-neg">2,9%</span> negativos</span>
+      </div>
+      <div class="sentiment-row">
+        <span class="pill pos"><span class="pill-dot"></span>Muito positivo (97%)</span>
+      </div>
+      <p class="card-desc">Categoria mais citada da base. Roupas aparecem em wishlists, posts de curadoria e sugestões de looks para o casal. Vestidos, blusas e coleções temáticas dominam. Alta atividade de afiliados com links diretos para lojas online. Pico de negativos vem de insatisfação com custo.</p>
+    </div>
+
+    <div class="card" style="--card-accent: #c77dff;">
+      <div class="rank-num"># 02 · Categoria</div>
+      <div class="card-name"><span class="icon">🌹</span> Flores & Buquês</div>
+      <div class="pct-bar-wrap">
+        <div class="pct-label"><span>Do total da base</span><strong>14,3%</strong></div>
+        <div class="pct-track"><div class="pct-fill" style="width:71%"></div></div>
+      </div>
+      <div class="sent-mini">
+        <span><span class="s-pos">90,6%</span> positivos</span>
+        <span><span class="s-neg">5,2%</span> negativos</span>
+        <span><span class="s-neu">4,3%</span> neutros</span>
+      </div>
+      <div class="sentiment-row">
+        <span class="pill pos"><span class="pill-dot"></span>Positivo (90,6%)</span>
+        <span class="pill neg"><span class="pill-dot"></span>5,2% negativos</span>
+      </div>
+      <p class="card-desc">Flores têm a maior taxa relativa de negativos da categoria — reflexo de um comportamento emergente no qual consumidores questionam flores como "presente clichê" ou aspiram a algo melhor. Floriculturas locais usam a data ativamente para sorteios e promoções.</p>
+    </div>
+
+    <div class="card" style="--card-accent: #ffd166;">
+      <div class="rank-num"># 03 · Categoria</div>
+      <div class="card-name"><span class="icon">🍽️</span> Experiências (Jantar & Viagem)</div>
+      <div class="pct-bar-wrap">
+        <div class="pct-label"><span>Do total da base</span><strong>11,4%</strong></div>
+        <div class="pct-track"><div class="pct-fill" style="width:56%"></div></div>
+      </div>
+      <div class="sent-mini">
+        <span><span class="s-pos">97,5%</span> positivos</span>
+        <span><span class="s-neg">2%</span> negativos</span>
+      </div>
+      <div class="sentiment-row">
+        <span class="pill pos"><span class="pill-dot"></span>Muito positivo (97,5%)</span>
+      </div>
+      <p class="card-desc">Restaurantes, jantares românticos e experiências a dois têm altíssima positividade. O Procon Goiás alertou para variação de até 300% em preços de motel e serviços para a data — sinal de risco para marcas do setor hoteleiro/gastronômico.</p>
+    </div>
+
+    <div class="card" style="--card-accent: #06d6a0;">
+      <div class="rank-num"># 04 · Categoria</div>
+      <div class="card-name"><span class="icon">🧺</span> Cestas & Kits Presente</div>
+      <div class="pct-bar-wrap">
+        <div class="pct-label"><span>Do total da base</span><strong>9,8%</strong></div>
+        <div class="pct-track"><div class="pct-fill" style="width:48%"></div></div>
+      </div>
+      <div class="sent-mini">
+        <span><span class="s-pos">98%</span> positivos</span>
+        <span><span class="s-neg">1,3%</span> negativos</span>
+      </div>
+      <div class="sentiment-row">
+        <span class="pill pos"><span class="pill-dot"></span>Muito positivo (98%)</span>
+      </div>
+      <p class="card-desc">Cestas são o formato de ativação mais recorrente de pequenas empresas — confeitarias, floriculturas e lojas de presente usam o modelo "cesta temática + sorteio" como estratégia central. Sentimento quase unanimamente positivo.</p>
+    </div>
+
+    <div class="card" style="--card-accent: #ff9f1c;">
+      <div class="rank-num"># 05 · Categoria</div>
+      <div class="card-name"><span class="icon">💍</span> Joias & Bijuterias</div>
+      <div class="pct-bar-wrap">
+        <div class="pct-label"><span>Do total da base</span><strong>7,8%</strong></div>
+        <div class="pct-track"><div class="pct-fill" style="width:38%"></div></div>
+      </div>
+      <div class="sent-mini">
+        <span><span class="s-pos">97%</span> positivos</span>
+        <span><span class="s-neg">2,5%</span> negativos</span>
+      </div>
+      <div class="sentiment-row">
+        <span class="pill pos"><span class="pill-dot"></span>Muito positivo (97%)</span>
+      </div>
+      <p class="card-desc">Alianças, anéis e colares aparecem como presentes de alto valor simbólico. Joalherias locais e marcas como Vivara e Pandora surgem pontualmente. O segmento tem forte aspecto aspiracional — posts enaltecem joias como "o presente que ela vai lembrar para sempre".</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── LOJAS ─────────── -->
+<section id="lojas">
+  <div class="section-header">
+    <h2 class="section-title">Lojas & <span>Pontos de Venda</span></h2>
+    <p class="section-desc">Plataformas mais citadas como canal de compra — orgânico e afiliados</p>
+  </div>
+
+
+  <div class="cards-grid">
+
+    <div class="card" style="--card-accent: #ff6b35;">
+      <div class="rank-num"># 01 · Loja / PDV</div>
+      <div class="card-name"><span class="icon">🛍️</span> Shopee</div>
+      <div class="pct-bar-wrap">
+        <div class="pct-label"><span>Share digital entre lojas</span><strong>40%</strong></div>
+        <div class="pct-track"><div class="pct-fill" style="width:100%"></div></div>
+      </div>
+      <div class="sent-mini">
+        <span><span class="s-pos">100%</span> positivos</span>
+      </div>
+      <div class="sentiment-row">
+        <span class="pill pos"><span class="pill-dot"></span>100% positivo</span>
+      </div>
+      <p class="card-desc">Shopee lidera como canal de compra citado por criadores de conteúdo com o posicionamento "presente que parece mais caro do que é". Nenhuma menção negativa — todo o uso é aspiracional ou curatorial, com links de afiliados e chamadas como "direto da Shopee".</p>
+    </div>
+
+    <div class="card" style="--card-accent: #f7c59f;">
+      <div class="rank-num"># 02 · Loja / PDV</div>
+      <div class="card-name"><span class="icon">🟡</span> Mercado Livre</div>
+      <div class="pct-bar-wrap">
+        <div class="pct-label"><span>Share digital entre lojas</span><strong>38%</strong></div>
+        <div class="pct-track"><div class="pct-fill" style="width:95%"></div></div>
+      </div>
+      <div class="sent-mini">
+        <span><span class="s-pos">95%</span> positivos</span>
+        <span><span class="s-neu">5%</span> neutros</span>
+      </div>
+      <div class="sentiment-row">
+        <span class="pill pos"><span class="pill-dot"></span>95% positivo</span>
+      </div>
+      <p class="card-desc">Citado em posts de curadoria com IDs de produto para busca direta na plataforma. Modelo muito utilizado por microinfluenciadores: "copie o ID e pesquise no Mercado Livre" — estratégia que contorna restrições de link no Instagram. Alta percepção de custo-benefício.</p>
+    </div>
+
+    <div class="card" style="--card-accent: #ee4266;">
+      <div class="rank-num"># 03 · Loja / PDV</div>
+      <div class="card-name"><span class="icon">🛵</span> iFood</div>
+      <div class="pct-bar-wrap">
+        <div class="pct-label"><span>Share digital entre lojas</span><strong>7,3%</strong></div>
+        <div class="pct-track"><div class="pct-fill" style="width:18%"></div></div>
+      </div>
+      <div class="sent-mini">
+        <span><span class="s-pos">75%</span> positivos</span>
+        <span><span class="s-neg">25%</span> negativos</span>
+      </div>
+      <div class="sentiment-row">
+        <span class="pill pos"><span class="pill-dot"></span>75% positivo</span>
+        <span class="pill neg"><span class="pill-dot"></span>Monitorar entrega</span>
+      </div>
+      <p class="card-desc">iFood aparece como facilitador do "jantar romântico em casa" — proposta forte para casais sem orçamento para restaurante ou com comodidade como prioridade. Menção negativa sobre entrega — monitorar recorrência próximo à data.</p>
+    </div>
+
+    <div class="card" style="--card-accent: #232f3e;">
+      <div class="rank-num"># 04 · Loja / PDV</div>
+      <div class="card-name"><span class="icon">📦</span> Americanas</div>
+      <div class="pct-bar-wrap">
+        <div class="pct-label"><span>Share digital entre lojas</span><strong>5,5%</strong></div>
+        <div class="pct-track"><div class="pct-fill" style="width:14%"></div></div>
+      </div>
+      <div class="sent-mini">
+        <span><span class="s-pos">67%</span> positivos</span>
+        <span><span class="s-neu">33%</span> neutros</span>
+      </div>
+      <div class="sentiment-row">
+        <span class="pill neu"><span class="pill-dot"></span>Neutro/funcional</span>
+      </div>
+      <p class="card-desc">Americanas aparece em contexto de compra de eletrônicos e gifts para a data. Presença ainda baixa nesta coleta, mas histórico de campanhas agressivas no Dia dos Namorados pode amplificar menções conforme a data se aproxima (12/06).</p>
+    </div>
+
+    <div class="card" style="--card-accent: #b5179e;">
+      <div class="rank-num"># 05 · Loja / PDV</div>
+      <div class="card-name"><span class="icon">🏪</span> Lojas Físicas Locais</div>
+      <div class="pct-bar-wrap">
+        <div class="pct-label"><span>Share total (estimado)</span><strong>~35%</strong></div>
+        <div class="pct-track"><div class="pct-fill" style="width:87%"></div></div>
+      </div>
+      <div class="sent-mini">
+        <span><span class="s-pos">Alta positividade</span></span>
+      </div>
+      <div class="sentiment-row">
+        <span class="pill pos"><span class="pill-dot"></span>Muito positivo</span>
+        <span class="pill pos"><span class="pill-dot"></span>Alta comunidade</span>
+      </div>
+      <p class="card-desc">Confeitarias, floriculturas, joalherias e lojas de bairro aparecem pulverizadas mas com sentimento muito elevado. Shopping centers (ParkShopping, Catuaí) surgem em posts de alto engajamento com campanhas de cashback e promoções de data. Zara, C&A e Renner citadas em moda.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── MARCAS ─────────── -->
+<section id="marcas">
+  <div class="section-header">
+    <h2 class="section-title">Marcas mais associadas <span>à data</span></h2>
+    <p class="section-desc">Top 5 por menções orgânicas — com sentimentação e contexto de cada menção</p>
+  </div>
+
+  <div class="cards-grid">
+
+    <div class="card" style="--card-accent: #c77dff;">
+      <div class="rank-num"># 01 · Marca</div>
+      <div class="card-name"><span class="icon">📱</span> Apple / iPhone</div>
+      <div class="pct-bar-wrap">
+        <div class="pct-label"><span>Share entre marcas</span><strong>20,5%</strong></div>
+        <div class="pct-track"><div class="pct-fill" style="width:100%"></div></div>
+      </div>
+      <div class="sent-mini">
+        <span><span class="s-pos">100%</span> positivos</span>
+      </div>
+      <div class="sentiment-row">
+        <span class="pill pos"><span class="pill-dot"></span>100% positivo</span>
+        <span class="pill pos"><span class="pill-dot"></span>Altamente aspiracional</span>
+      </div>
+      <p class="card-desc">iPhone aparece quase exclusivamente como "presente dos sonhos" em wishlists e posts aspiracionais. Menções em sorteios de shoppings ("concorra a um iPhone") e em listas de presentes premium para ele/ela. Apple não precisa fazer nada — a marca trabalha sozinha.</p>
+    </div>
+
+    <div class="card" style="--card-accent: #a8dadc;">
+      <div class="rank-num"># 02 · Marca</div>
+      <div class="card-name"><span class="icon">🌿</span> O Boticário</div>
+      <div class="pct-bar-wrap">
+        <div class="pct-label"><span>Share entre marcas</span><strong>14,5%</strong></div>
+        <div class="pct-track"><div class="pct-fill" style="width:71%"></div></div>
+      </div>
+      <div class="sent-mini">
+        <span><span class="s-pos">89,7%</span> positivos</span>
+        <span><span class="s-neg">6,9%</span> negativos</span>
+        <span><span class="s-neu">3,4%</span> neutros</span>
+      </div>
+      <div class="sentiment-row">
+        <span class="pill pos"><span class="pill-dot"></span>89,7% positivo</span>
+      </div>
+      <p class="card-desc">O Boticário é a marca de beleza com maior share orgânico, citada em perfumes e kits masculinos e femininos. Linha Floratta aparece explicitamente em posts de afiliados. Posicionamento "perfume que transforma memória em emoção" ressoa com o espírito da data.</p>
+    </div>
+
+    <div class="card" style="--card-accent: #06d6a0;">
+      <div class="rank-num"># 03 · Marca</div>
+      <div class="card-name"><span class="icon">📲</span> Samsung</div>
+      <div class="pct-bar-wrap">
+        <div class="pct-label"><span>Share entre marcas</span><strong>12,0%</strong></div>
+        <div class="pct-track"><div class="pct-fill" style="width:58%"></div></div>
+      </div>
+      <div class="sent-mini">
+        <span><span class="s-pos">100%</span> positivos</span>
+      </div>
+      <div class="sentiment-row">
+        <span class="pill pos"><span class="pill-dot"></span>100% positivo</span>
+        <span class="pill neu"><span class="pill-dot"></span>Alerta Procon</span>
+      </div>
+      <p class="card-desc">Samsung aparece em dois contextos: (1) presente de celular para o namorado/namorada, com alto apelo emocional; (2) alerta do Procon Goiás que identificou diferença de até 260% no preço do Samsung A07 entre lojas de Goiânia — risco de reputação por variação de preço.</p>
+    </div>
+
+    <div class="card" style="--card-accent: #ffd166;">
+      <div class="rank-num"># 04 · Marca</div>
+      <div class="card-name"><span class="icon">🛍️</span> Shopee</div>
+      <div class="pct-bar-wrap">
+        <div class="pct-label"><span>Share entre marcas</span><strong>11,0%</strong></div>
+        <div class="pct-track"><div class="pct-fill" style="width:54%"></div></div>
+      </div>
+      <div class="sent-mini">
+        <span><span class="s-pos">100%</span> positivos</span>
+      </div>
+      <div class="sentiment-row">
+        <span class="pill pos"><span class="pill-dot"></span>100% positivo</span>
+        <span class="pill neu"><span class="pill-dot"></span>Curadoria de afiliados</span>
+      </div>
+      <p class="card-desc">Shopee opera como marca de referência de custo-benefício para presente. O posicionamento "parece mais caro do que realmente é" é dominante. Influenciadores usam o nome da plataforma como selo de acessibilidade — sinal de que a marca capturou esse território perceptual com sucesso.</p>
+    </div>
+
+    <div class="card" style="--card-accent: #ff4d6d;">
+      <div class="rank-num"># 05 · Marca</div>
+      <div class="card-name"><span class="icon">🌿</span> Natura</div>
+      <div class="pct-bar-wrap">
+        <div class="pct-label"><span>Share entre marcas</span><strong>7,5%</strong></div>
+        <div class="pct-track"><div class="pct-fill" style="width:37%"></div></div>
+      </div>
+      <div class="sent-mini">
+        <span><span class="s-pos">93%</span> positivos</span>
+        <span><span class="s-neu">7%</span> neutros</span>
+      </div>
+      <div class="sentiment-row">
+        <span class="pill pos"><span class="pill-dot"></span>93% positivo</span>
+        <span class="pill pos"><span class="pill-dot"></span>Kits masculinos</span>
+      </div>
+      <p class="card-desc">Natura aparece sobretudo em kits masculinos de perfume e cuidados pessoais — nicho diferenciado em relação ao Boticário. Posts de revendedoras consultoras com conteúdo emocional. Posicionamento de "cuidado que demonstra amor" dialoga bem com o clima da data.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── RISCOS ─────────── -->
+<section id="riscos">
+  <div class="section-header">
+    <h2 class="section-title">Riscos & <span>Potenciais Crises</span></h2>
+    <p class="section-desc">Alertas identificados na base com plano de ação rápido por nível</p>
+  </div>
+
+  <div class="risk-grid">
+
+    <div class="risk-card high">
+      <div class="risk-header">
+        <span class="risk-icon">📉</span>
+        <span class="risk-title">Variação abusiva de preços (Procon)</span>
+        <span class="risk-level high">ALTO</span>
+      </div>
+      <p class="risk-desc">Identificadas 3 menções explícitas a levantamentos do Procon Goiás com variações de 260% a 300% em produtos para a data: celular Samsung A07, vaso de orquídea e pernoite em motel. O alert do Procon circula organicamente e pode amplificar percepção negativa de preço da categoria.</p>
+      <div class="action-plan">
+        <h4>⚡ Plano de Ação Rápido</h4>
+        <ul class="action-items">
+          <li>Mapear se produtos da sua marca estão no levantamento do Procon — solicitar lista completa ao Procon Goiás</li>
+          <li>Se a marca estiver citada: preparar nota pública com justificativa de precificação antes da data (12/06)</li>
+          <li>Criar peça de comunicação com "transparência de preço" — mostrar o valor sem surpresas</li>
+          <li>Briefar SAC para responder proativamente sobre preços caso volume de reclamações aumente</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="risk-card high">
+      <div class="risk-header">
+        <span class="risk-icon">⚠️</span>
+        <span class="risk-title">Solicitação ilegal de dados financeiros (Netshoes)</span>
+        <span class="risk-level high">ALTO</span>
+      </div>
+      <p class="risk-desc">Post identificado no Twitter em que consumidor relata ter recebido e-mail e WhatsApp da Netshoes solicitando validação via Open Finance para concluir pedido de presente. O usuário acionou Procon SP, classificando como prática ilegal. Risco de viralização com aproximação do dia 12.</p>
+      <div class="action-plan">
+        <h4>⚡ Plano de Ação Rápido</h4>
+        <ul class="action-items">
+          <li>Se a marca for parceira ou estiver no seu ecossistema: contactar equipe jurídica Netshoes imediatamente</li>
+          <li>Verificar se práticas similares ocorrem em qualquer canal de venda próprio ou marketplace</li>
+          <li>Monitorar desdobramentos do caso no Procon SP e redes sociais</li>
+          <li>Não associar campanhas da data a esse canal até resolução</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="risk-card medium">
+      <div class="risk-header">
+        <span class="risk-icon">💸</span>
+        <span class="risk-title">Frustração financeira e pressão de expectativa</span>
+        <span class="risk-level medium">MÉDIO</span>
+      </div>
+      <p class="risk-desc">Os posts negativos revelam um padrão de frustração com a pressão financeira da data — consumidores calculando custos, comparando presentes, sentindo que "não vão ser suficientes". Posts como "Estou dando Nike original mas parece ruim comparado a..." sinalizam expectativas desproporcionais.</p>
+      <div class="action-plan">
+        <h4>⚡ Plano de Ação Rápido</h4>
+        <ul class="action-items">
+          <li>Criar conteúdo de marca que normalize presentes acessíveis — "o que importa é o carinho, não o preço"</li>
+          <li>Ativar faixas de preço diversificadas em campanhas: R$ 50, R$ 150, R$ 300+</li>
+          <li>Evitar comunicação que crie pressão de gasto — linguagem inclusiva para todos os bolsos</li>
+        </ul>
+      </div>
+    </div>
+
+
+  </div>
+</section>
+
+<!-- ── RECOMENDAÇÕES ─────────── -->
+<section id="recomendacoes">
+  <div class="section-header">
+    <h2 class="section-title"><span>Recomendações</span> Estratégicas</h2>
+    <p class="section-desc">Insights acionáveis baseados nos padrões identificados na base de 3.118 posts</p>
+  </div>
+
+  <div class="rec-grid">
+
+    <div class="rec-card" style="--rec-color: #ff4d6d;">
+      <div class="rec-num">01</div>
+      <div class="rec-title">Dominar o território do presente masculino</div>
+      <p class="rec-body">Kits masculinos aparecem em 883 posts como gap de oportunidade — há muito mais conteúdo sobre presentear ela do que ele. Marcas de perfumaria, tecnologia e moda masculina têm terreno fértil para capturar essa lacuna com comunicação específica e kits curados para ele.</p>
+    </div>
+
+    <div class="rec-card" style="--rec-color: #c77dff;">
+      <div class="rec-num">02</div>
+      <div class="rec-title">Ativar o iPhone Effect na narrativa de produto</div>
+      <p class="rec-body">Apple lidera sem investir em posts próprios — toda a presença é orgânica e aspiracional. O insight: produtos posicionados como "objeto de desejo" em wishlists e sorteios têm mais tração do que publicidade direta. Criar mecanismos para que consumidores incluam seu produto em listas de desejo.</p>
+    </div>
+
+    <div class="rec-card" style="--rec-color: #ffd166;">
+      <div class="rec-num">03</div>
+      <div class="rec-title">Investir em curadoria de afiliados para Shopee e Mercado Livre</div>
+      <p class="rec-body">Shopee e Mercado Livre têm 100% de sentiment positivo e são os principais canais digitais citados. Criar programa de afiliados temático para a data, com kit de conteúdo pré-formatado para criadores, é a forma mais eficiente de capturar o volume de posts curatoriais que já existem organicamente.</p>
+    </div>
+
+    <div class="rec-card" style="--rec-color: #06d6a0;">
+      <div class="rec-num">04</div>
+      <div class="rec-title">Usar o "antirromântico" como estratégia de conteúdo</div>
+      <p class="rec-body">Humor sobre solteiros e ironia sobre presentes são os conteúdos de maior engajamento no Twitter. Marcas com posicionamento irreverente (alimentos, bebidas, apps) podem se apropriar desse tom — o post de humor que celebra solteiros ou zooa a pressão da data tem potencial viral enorme na data.</p>
+    </div>
+
+    <div class="rec-card" style="--rec-color: #ff9f1c;">
+      <div class="rec-num">05</div>
+      <div class="rec-title">Transparência de preço como diferencial competitivo</div>
+      <p class="rec-body">Com o Procon identificando variação de 260–300% nos preços para a data, marcas que comunicarem preço claro e justo terão vantagem de confiança. Posts do tipo "nosso preço é esse, sem pegadinha" têm alto potencial de engajamento em um mercado onde o consumidor está alerta para preços abusivos.</p>
+    </div>
+
+    <div class="rec-card" style="--rec-color: #a8dadc;">
+      <div class="rec-num">06</div>
+      <div class="rec-title">Capitalizar o formato "experiência > produto"</div>
+      <p class="rec-body">Com 11,4% das menções, experiências (jantar, viagem, spa) são a categoria de mais alta positividade proporcional. O movimento de presentes imateriais está crescendo. Marcas de serviços, turismo e gastronomia devem reforçar o posicionamento "o melhor presente é um momento juntos".</p>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Dashboard gerado com base em 3.118 posts coletados · Dia dos Namorados 2026 · Instagram & Twitter/X · 1–8 de junho de 2026 · Buzzmonitor Intelligence
+</footer>
+
+<script>
+// Line chart
+const data = [
+  { date:'1/Jun', pos:382, neg:31, neu:27 },
+  { date:'2/Jun', pos:321, neg:38, neu:14 },
+  { date:'3/Jun', pos:350, neg:61, neu:35 },
+  { date:'4/Jun', pos:333, neg:28, neu:27 },
+  { date:'5/Jun', pos:357, neg:37, neu:23 },
+  { date:'6/Jun', pos:390, neg:27, neu:14 },
+  { date:'7/Jun', pos:370, neg:32, neu:20 },
+  { date:'8/Jun', pos:147, neg:39, neu:15 },
+];
+
+const svg = document.getElementById('lineChart');
+const xLabels = document.getElementById('xLabels');
+const W = 800, H = 140, PAD = { top: 10, right: 10, bottom: 10, left: 36 };
+const chartW = W - PAD.left - PAD.right;
+const chartH = H - PAD.top - PAD.bottom;
+
+data.forEach(d => d.total = d.pos + d.neg + d.neu);
+const allVals = data.flatMap(d => [d.pos, d.neg, d.neu, d.total]);
+const maxVal = Math.max(...allVals);
+const minVal = 0;
+
+function xPos(i) { return PAD.left + (i / (data.length - 1)) * chartW; }
+function yPos(v) { return PAD.top + chartH - ((v - minVal) / (maxVal - minVal)) * chartH; }
+
+function makePath(key, color) {
+  const isTotal = key === 'total';
+  const pts = data.map((d, i) => `${xPos(i)},${yPos(d[key])}`).join(' L ');
+  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  path.setAttribute('d', `M ${pts}`);
+  path.setAttribute('fill', 'none');
+  path.setAttribute('stroke', color);
+  path.setAttribute('stroke-width', isTotal ? '2.5' : '2');
+  path.setAttribute('stroke-linejoin', 'round');
+  path.setAttribute('stroke-linecap', 'round');
+  if (isTotal) path.setAttribute('stroke-dasharray', '6 3');
+  svg.appendChild(path);
+
+  // area fill (skip for total)
+  if (!isTotal) {
+    const firstX = xPos(0), lastX = xPos(data.length - 1);
+    const areaD = `M ${firstX},${yPos(0)} L ${pts} L ${lastX},${yPos(0)} Z`;
+    const area = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    area.setAttribute('d', areaD);
+    area.setAttribute('fill', color);
+    area.setAttribute('opacity', '0.07');
+    svg.insertBefore(area, path);
+  }
+
+  // dots
+  data.forEach((d, i) => {
+    const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    circle.setAttribute('cx', xPos(i));
+    circle.setAttribute('cy', yPos(d[key]));
+    circle.setAttribute('r', isTotal ? '3.5' : '3');
+    circle.setAttribute('fill', color);
+    svg.appendChild(circle);
+  });
+}
+
+// Y gridlines
+[0, 100, 200, 300, 400, 500].forEach(v => {
+  if (v > maxVal) return;
+  const y = yPos(v);
+  const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+  line.setAttribute('x1', PAD.left); line.setAttribute('x2', W - PAD.right);
+  line.setAttribute('y1', y); line.setAttribute('y2', y);
+  line.setAttribute('stroke', 'rgba(255,255,255,0.05)'); line.setAttribute('stroke-width', '1');
+  svg.appendChild(line);
+  const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+  label.setAttribute('x', PAD.left - 4); label.setAttribute('y', y + 3);
+  label.setAttribute('text-anchor', 'end'); label.setAttribute('font-size', '9');
+  label.setAttribute('fill', 'rgba(255,255,255,0.3)');
+  label.textContent = v;
+  svg.appendChild(label);
+});
+
+makePath('pos', '#06d6a0');
+makePath('neg', '#ff4d6d');
+makePath('neu', '#ffd166');
+makePath('total', '#e0d4f7');
+
+// X labels
+data.forEach(d => {
+  const span = document.createElement('span');
+  span.className = 'x-label';
+  span.textContent = d.date;
+  xLabels.appendChild(span);
+});
+
+// Animate bars
+window.addEventListener('load', () => {
+  document.querySelectorAll('.pct-fill').forEach(el => {
+    const w = el.style.width;
+    el.style.width = '0';
+    setTimeout(() => { el.style.width = w; }, 200);
+  });
+});
+
+// Nav scroll helper
+function scrollTo(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const navH = 56;
+  const top = el.getBoundingClientRect().top + (document.documentElement.scrollTop || document.body.scrollTop) - navH;
+  document.documentElement.scrollTop = top;
+  document.body.scrollTop = top;
+}
+
+// Active nav
+const sections = document.querySelectorAll('section[id]');
+const links = document.querySelectorAll('.nav-link');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      links.forEach(l => l.classList.remove('active'));
+      const id = e.target.id;
+      links.forEach(l => {
+        if (l.getAttribute('onclick') && l.getAttribute('onclick').includes(id)) {
+          l.classList.add('active');
+        }
+      });
+    }
+  });
+}, { threshold: 0.25 });
+sections.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
